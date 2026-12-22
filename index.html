@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif PKn - Kelas X Fase E</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        pancasila: {
+                            red: '#CE1126',
+                            redDark: '#A30B1D',
+                            blue: '#1E3A8A',
+                            blueLight: '#2563EB',
+                            softBlue: '#EFF6FF',
+                            softRed: '#FEF2F2',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animasi halus untuk transisi tab */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1E3A8A;
+        }
+        .hero-pattern {
+            background-color: #1E3A8A;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- Navbar Utama -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo & Identitas -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('beranda')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pancasila-red via-pancasila-redDark to-pancasila-blue flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid fa-shield-halved text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">PKn Interaktif <span class="text-pancasila-red">Fase E</span></h1>
+                        <p class="text-[11px] sm:text-xs text-slate-500 font-medium">SMA Negeri 29 Maluku Tengah</p>
+                    </div>
+                </div>
+
+                <!-- Navigasi Desktop -->
+                <div class="hidden md:flex items-center space-x-1">
+                    <button onclick="switchTab('beranda')" data-tab="beranda" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition-all bg-pancasila-softBlue text-pancasila-blue">
+                        <i class="fa-solid fa-house mr-1.5"></i>Beranda
+                    </button>
+                    <button onclick="switchTab('materi1')" data-tab="materi1" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all">
+                        <i class="fa-solid fa-scroll mr-1.5"></i>Bhinneka Tunggal Ika
+                    </button>
+                    <button onclick="switchTab('materi2')" data-tab="materi2" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all">
+                        <i class="fa-solid fa-hands-holding-circle mr-1.5"></i>Membangun Harmoni
+                    </button>
+                    <button onclick="switchTab('materi3')" data-tab="materi3" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all">
+                        <i class="fa-solid fa-handshake mr-1.5"></i>Ekonomi Gotong Royong
+                    </button>
+                    <button onclick="switchTab('kuis')" data-tab="kuis" class="nav-btn px-4 py-2 ml-2 rounded-lg text-sm font-bold text-white bg-pancasila-red hover:bg-pancasila-redDark shadow-sm transition-all">
+                        <i class="fa-solid fa-clipboard-question mr-1.5"></i>Kuis Interaktif
+                    </button>
+                </div>
+
+                <!-- Tombol Menu Mobile -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigasi Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <button onclick="switchTab('beranda'); toggleMobileMenu();" data-tab="beranda" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold bg-pancasila-softBlue text-pancasila-blue">
+                <i class="fa-solid fa-house w-6"></i>Beranda
+            </button>
+            <button onclick="switchTab('materi1'); toggleMobileMenu();" data-tab="materi1" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">
+                <i class="fa-solid fa-scroll w-6"></i>1. Asal Usul Bhinneka Tunggal Ika
+            </button>
+            <button onclick="switchTab('materi2'); toggleMobileMenu();" data-tab="materi2" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">
+                <i class="fa-solid fa-hands-holding-circle w-6"></i>2. Membangun Harmoni
+            </button>
+            <button onclick="switchTab('materi3'); toggleMobileMenu();" data-tab="materi3" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50">
+                <i class="fa-solid fa-handshake w-6"></i>3. Ekonomi Gotong Royong
+            </button>
+            <button onclick="switchTab('kuis'); toggleMobileMenu();" data-tab="kuis" class="mobile-nav-btn w-full text-left px-3 py-2.5 rounded-lg text-sm font-bold text-white bg-pancasila-red hover:bg-pancasila-redDark mt-2">
+                <i class="fa-solid fa-clipboard-question w-6"></i>Kuis Interaktif
+            </button>
+        </div>
+    </nav>
+
+    <!-- Kontainer Utama -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ================= TAB: BERANDA ================= -->
+        <section id="tab-beranda" class="tab-content active space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl hero-pattern text-white shadow-xl">
+                <!-- Aksen Merah Putih di Atas -->
+                <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-pancasila-red via-white to-pancasila-red"></div>
+                <div class="absolute -right-20 -bottom-20 w-72 h-72 bg-pancasila-red/30 rounded-full blur-3xl"></div>
+                <div class="absolute -left-20 top-10 w-64 h-64 bg-blue-400/20 rounded-full blur-3xl"></div>
+
+                <div class="relative p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-5">
+                        <div class="inline-flex items-center space-x-2 bg-white/15 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-white/20">
+                            <span class="w-2.5 h-2.5 rounded-full bg-pancasila-red animate-pulse"></span>
+                            <span>Pendidikan Pancasila (PKn) • Kelas X / Fase E</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
+                            Asal Usul <span class="text-red-300">Bhinneka Tunggal Ika</span>, Harmoni, & Gotong Royong
+                        </h2>
+                        <p class="text-blue-100 text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed">
+                            Selamat datang di media pembelajaran interaktif! Mari memahami akar persatuan bangsa Indonesia, cara merawat harmoni dalam keberagaman, serta peran gotong royong sebagai pilar ekonomi Pancasila.
+                        </p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="switchTab('materi1')" class="px-6 py-3 rounded-xl bg-pancasila-red hover:bg-pancasila-redDark text-white font-bold text-sm sm:text-base shadow-lg hover:shadow-red-500/30 transition-all flex items-center space-x-2">
+                                <span>Mulai Belajar</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <button onclick="switchTab('kuis')" class="px-6 py-3 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white border border-white/30 font-semibold text-sm sm:text-base transition-all flex items-center space-x-2">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                <span>Uji Pemahaman</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Identitas Guru -->
+                    <div class="lg:col-span-4">
+                        <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-2xl border-t-4 border-pancasila-red">
+                            <div class="flex items-center space-x-4 mb-4">
+                                <div class="w-14 h-14 rounded-2xl bg-pancasila-softBlue text-pancasila-blue flex items-center justify-center text-2xl font-bold border border-blue-100">
+                                    <i class="fa-solid fa-chalkboard-user"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-pancasila-red">Identitas Pendidik</p>
+                                    <h3 class="font-bold text-base sm:text-lg text-slate-900">Maanawiyah Wakano, S.Pd.</h3>
+                                </div>
+                            </div>
+                            <div class="space-y-2.5 text-sm border-t border-slate-100 pt-4">
+                                <div class="flex items-start space-x-3">
+                                    <i class="fa-solid fa-school text-pancasila-blue mt-1 w-4"></i>
+                                    <div>
+                                        <span class="text-xs text-slate-400 block">Satuan Pendidikan</span>
+                                        <span class="font-semibold text-slate-700">SMA Negeri 29 Maluku Tengah</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <i class="fa-solid fa-book-open text-pancasila-red mt-1 w-4"></i>
+                                    <div>
+                                        <span class="text-xs text-slate-400 block">Mata Pelajaran</span>
+                                        <span class="font-semibold text-slate-700">Pendidikan Pancasila (PKn)</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-3">
+                                    <i class="fa-solid fa-graduation-cap text-pancasila-blue mt-1 w-4"></i>
+                                    <div>
+                                        <span class="text-xs text-slate-400 block">Kelas / Fase</span>
+                                        <span class="font-semibold text-slate-700">X (Sepuluh) / Fase E</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Belajar Siswa -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-xl bg-pancasila-softRed text-pancasila-red flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900">Progres Belajar Anda</h4>
+                        <p id="progress-text" class="text-xs sm:text-sm text-slate-500">Anda telah membuka 0 dari 3 modul materi.</p>
+                    </div>
+                </div>
+                <div class="w-full sm:w-64">
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                        <span class="text-pancasila-blue">Penyelesaian</span>
+                        <span id="progress-percent" class="text-pancasila-red">0%</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-pancasila-blue to-pancasila-red transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Navigasi 3 Materi Pokok -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-xl font-bold text-slate-900 flex items-center">
+                        <span class="w-2 h-6 bg-pancasila-red rounded-full mr-3"></span>
+                        Peta Materi Pembelajaran
+                    </h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Kartu 1 -->
+                    <div onclick="switchTab('materi1')" class="group cursor-pointer bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-pancasila-blue hover:shadow-lg transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-blue-50 text-pancasila-blue flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-scroll"></i>
+                                </div>
+                                <span id="badge-materi1" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Belum Dibaca</span>
+                            </div>
+                            <span class="text-xs font-bold text-pancasila-red uppercase tracking-wider">Modul 01</span>
+                            <h4 class="text-lg font-bold text-slate-900 mt-1 mb-2 group-hover:text-pancasila-blue transition-colors">Asal Usul Bhinneka Tunggal Ika</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Menelusuri sejarah semboyan bangsa dari Kitab Sutasoma karya Mpu Tantular hingga relevansinya dalam keberagaman Indonesia.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-pancasila-blue">
+                            <span>Pelajari Materi</span>
+                            <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 2 -->
+                    <div onclick="switchTab('materi2')" class="group cursor-pointer bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-pancasila-red hover:shadow-lg transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-red-50 text-pancasila-red flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-hands-holding-circle"></i>
+                                </div>
+                                <span id="badge-materi2" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Belum Dibaca</span>
+                            </div>
+                            <span class="text-xs font-bold text-pancasila-blue uppercase tracking-wider">Modul 02</span>
+                            <h4 class="text-lg font-bold text-slate-900 mt-1 mb-2 group-hover:text-pancasila-red transition-colors">Membangun Harmoni</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Memahami pentingnya sikap toleransi, dialog lintas budaya, dan kearifan lokal seperti <em>Pela Gandong</em> di Maluku dalam menjaga persatuan.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-pancasila-red">
+                            <span>Pelajari Materi</span>
+                            <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 3 -->
+                    <div onclick="switchTab('materi3')" class="group cursor-pointer bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:border-pancasila-blue hover:shadow-lg transition-all flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-blue-50 text-pancasila-blue flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-handshake"></i>
+                                </div>
+                                <span id="badge-materi3" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">Belum Dibaca</span>
+                            </div>
+                            <span class="text-xs font-bold text-pancasila-red uppercase tracking-wider">Modul 03</span>
+                            <h4 class="text-lg font-bold text-slate-900 mt-1 mb-2 group-hover:text-pancasila-blue transition-colors">Gotong Royong sebagai Nilai Ekonomi Pancasila</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Mengkaji Pasal 33 UUD NRI 1945, asas kekeluargaan, koperasi, serta praktik ekonomi kolaboratif berbasis gotong royong.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-semibold text-pancasila-blue">
+                            <span>Pelajari Materi</span>
+                            <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB: MATERI 1 (BHINNEKA TUNGGAL IKA) ================= -->
+        <section id="tab-materi1" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-pancasila-blue to-blue-800 p-6 sm:p-8 text-white">
+                    <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold mb-3">Modul 01 • Identitas & Kebangsaan</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Asal Usul Bhinneka Tunggal Ika</h2>
+                    <p class="text-blue-100 mt-2 text-sm sm:text-base">Akar sejarah, makna filosofis, dan kedudukan semboyan negara Indonesia.</p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Kutipan Kakawin Sutasoma -->
+                    <div class="bg-pancasila-softRed border-l-4 border-pancasila-red p-5 rounded-r-2xl">
+                        <p class="text-xs font-bold text-pancasila-red uppercase tracking-wider mb-1">Sumber Sejarah (Abad ke-14)</p>
+                        <p class="italic text-slate-800 font-medium text-base sm:text-lg leading-relaxed">
+                            "Rwaneka dhatu winuwus Buddha Wiswa, Bhinneki rakwa ring apan kena parwanosen, Mangka ng Jinatwa kalawan Siwatatwa tunggal, <strong>Bhinneka Tunggal Ika Tan Hana Dharma Mangrwa</strong>."
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2">
+                            — <strong>Mpu Tantular</strong> dalam <em>Kakawin Sutasoma</em>, pada masa Kerajaan Majapahit.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                            <h3 class="font-bold text-pancasila-blue text-lg mb-3 flex items-center">
+                                <i class="fa-solid fa-landmark mr-2"></i> Arti Harfiah & Makna
+                            </h3>
+                            <ul class="space-y-3 text-sm text-slate-700">
+                                <li class="flex items-start space-x-2">
+                                    <span class="font-bold text-pancasila-red">• Bhinneka:</span>
+                                    <span>Beragam atau beraneka ragam (suku, agama, ras, bahasa, adat istiadat).</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="font-bold text-pancasila-red">• Tunggal:</span>
+                                    <span>Satu atau menyatu dalam ikatan kebangsaan Indonesia.</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="font-bold text-pancasila-red">• Ika:</span>
+                                    <span>Itu. Sehingga maknanya adalah <em>"Berbeda-beda tetapi tetap satu jua"</em>.</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="font-bold text-pancasila-red">• Tan Hana Dharma Mangrwa:</span>
+                                    <span>Tidak ada kebenaran (hukum/dharma) yang mendua.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                            <h3 class="font-bold text-pancasila-blue text-lg mb-3 flex items-center">
+                                <i class="fa-solid fa-clock-rotate-left mr-2"></i> Konteks Sejarah & Penetapan
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                                Pada masa Majapahit di bawah pemerintahan Raja Hayam Wuruk, masyarakat memeluk agama Hindu (Siwa) dan Buddha. Mpu Tantular menulis semboyan ini untuk menegaskan bahwa meskipun berbeda ajaran, hakikat kebenarannya satu sehingga masyarakat harus hidup rukun.
+                            </p>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Semboyan ini kemudian diusulkan oleh <strong>Mohammad Yamin</strong> dan resmi ditetapkan sebagai semboyan negara pada pita yang dicengkeram Garuda Pancasila melalui <strong>PP Nomor 66 Tahun 1951</strong> serta tercantum dalam <strong>Pasal 36A UUD NRI 1945</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Mini Refleksi Interaktif -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5">
+                        <h4 class="font-bold text-pancasila-blue mb-2 flex items-center">
+                            <i class="fa-solid fa-lightbulb text-amber-500 mr-2"></i> Refleksi Cepat
+                        </h4>
+                        <p class="text-sm text-slate-700 mb-3">Tuliskan 1 contoh keberagaman yang ada di kelas atau lingkungan sekitarmu dan bagaimana cara menyikapinya dengan semangat Bhinneka Tunggal Ika!</p>
+                        <textarea id="refleksi-1" rows="2" class="w-full p-3 rounded-xl border border-blue-200 focus:ring-2 focus:ring-pancasila-blue focus:outline-none text-sm bg-white" placeholder="Contoh: Di kelas ada teman dari berbagai suku dan agama, kami saling menghormati..."></textarea>
+                        <div class="flex justify-end mt-2">
+                            <button onclick="simpanRefleksi('refleksi-1', 'notif-refleksi-1')" class="px-4 py-2 rounded-lg bg-pancasila-blue text-white text-xs font-bold hover:bg-blue-900 transition">
+                                Simpan Catatan Refleksi
+                            </button>
+                        </div>
+                        <p id="notif-refleksi-1" class="hidden text-xs font-semibold text-emerald-700 mt-2"><i class="fa-solid fa-check-circle mr-1"></i>Catatan refleksi tersimpan di perangkat Anda.</p>
+                    </div>
+
+                    <!-- Tombol Navigasi Bawah -->
+                    <div class="flex justify-between pt-4 border-t border-slate-100">
+                        <button onclick="switchTab('beranda')" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i>Beranda
+                        </button>
+                        <button onclick="switchTab('materi2')" class="px-5 py-2.5 rounded-xl bg-pancasila-red text-white text-sm font-bold hover:bg-pancasila-redDark shadow-sm">
+                            Lanjut ke Modul 2 <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB: MATERI 2 (MEMBANGUN HARMONI) ================= -->
+        <section id="tab-materi2" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-pancasila-red to-red-800 p-6 sm:p-8 text-white">
+                    <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold mb-3">Modul 02 • Kerukunan & Toleransi</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Membangun Harmoni dalam Keberagaman</h2>
+                    <p class="text-red-100 mt-2 text-sm sm:text-base">Merawat persatuan melalui sikap inklusif, toleransi aktif, dan kearifan lokal Nusantara.</p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                        <strong>Harmoni dalam keberagaman</strong> bukan berarti menghilangkan perbedaan yang ada, melainkan menyelaraskan berbagai perbedaan tersebut agar tercipta kehidupan bermasyarakat yang aman, damai, saling menghargai, dan saling menguatkan.
+                    </p>
+
+                    <!-- 3 Pilar Harmoni -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-pancasila-blue transition">
+                            <div class="w-10 h-10 rounded-lg bg-pancasila-blue text-white flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-heart-pulse"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 mb-1">Toleransi Aktif</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Tidak sekadar membiarkan perbedaan, tetapi turut menghormati dan bekerja sama lintas suku, agama, serta budaya.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-pancasila-red transition">
+                            <div class="w-10 h-10 rounded-lg bg-pancasila-red text-white flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 mb-1">Dialog & Musyawarah</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Menyelesaikan perbedaan pendapat dengan kepala dingin, komunikasi yang santun, dan mengedepankan kepentingan bersama.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-pancasila-blue transition">
+                            <div class="w-10 h-10 rounded-lg bg-pancasila-blue text-white flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-shield-cat"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-900 mb-1">Menolak Prasangka</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Menghindari stereotip, diskriminasi, dan ujaran kebencian baik di lingkungan sekolah maupun di media sosial.</p>
+                        </div>
+                    </div>
+
+                    <!-- Kearifan Lokal Maluku Tengah -->
+                    <div class="bg-gradient-to-br from-blue-50 to-slate-50 border border-blue-200 rounded-2xl p-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-pancasila-blue text-white flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-people-group"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-pancasila-red">Kearifan Lokal Maluku</span>
+                                <h3 class="text-lg font-bold text-slate-900 mb-2">Tradisi Pela Gandong & Masohi</h3>
+                                <p class="text-sm text-slate-700 leading-relaxed">
+                                    Di tanah Maluku, masyarakat memiliki kearifan lokal luar biasa dalam membangun harmoni, seperti <strong>Pela Gandong</strong> (ikatan persaudaraan adat antara dua negeri atau lebih, bahkan lintas agama) dan <strong>Masohi</strong> (budaya bekerja sama dan saling membantu membangun fasilitas umum atau kegiatan masyarakat). Semangat inilah yang menjadi fondasi kuat persatuan bangsa Indonesia!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Navigasi Bawah -->
+                    <div class="flex justify-between pt-4 border-t border-slate-100">
+                        <button onclick="switchTab('materi1')" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i>Modul 1
+                        </button>
+                        <button onclick="switchTab('materi3')" class="px-5 py-2.5 rounded-xl bg-pancasila-blue text-white text-sm font-bold hover:bg-blue-900 shadow-sm">
+                            Lanjut ke Modul 3 <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB: MATERI 3 (GOTONG ROYONG & EKONOMI PANCASILA) ================= -->
+        <section id="tab-materi3" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-pancasila-blue via-blue-900 to-pancasila-red p-6 sm:p-8 text-white">
+                    <span class="inline-block px-3 py-1 bg-white/20 rounded-full text-xs font-bold mb-3">Modul 03 • Ekonomi Kerakyatan</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">Gotong Royong sebagai Nilai Ekonomi Pancasila</h2>
+                    <p class="text-blue-100 mt-2 text-sm sm:text-base">Asas kekeluargaan dalam Pasal 33 UUD NRI 1945 dan peran koperasi dalam kesejahteraan bersama.</p>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <h3 class="text-xl font-bold text-slate-900">Landasan Konstitusional Ekonomi Pancasila</h3>
+                            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                                Sistem perekonomian Indonesia bukan sistem kapitalisme murni yang hanya mengejar keuntungan individu, melainkan <strong>Ekonomi Pancasila</strong> yang berakar pada semangat <strong>gotong royong</strong> dan <strong>asas kekeluargaan</strong>.
+                            </p>
+                            <div class="bg-pancasila-softBlue border-l-4 border-pancasila-blue p-4 rounded-r-xl">
+                                <p class="text-xs font-bold text-pancasila-blue uppercase mb-1">Pasal 33 Ayat (1) UUD NRI 1945</p>
+                                <p class="text-sm sm:text-base font-semibold text-slate-800 italic">
+                                    "Perekonomian disusun sebagai usaha bersama berdasar atas asas kekeluargaan."
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
+                            <h4 class="font-bold text-pancasila-red text-sm uppercase tracking-wider flex items-center">
+                                <i class="fa-solid fa-star mr-2"></i> Ciri-ciri Ekonomi Gotong Royong
+                            </h4>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start space-x-2">
+                                    <i class="fa-solid fa-check text-pancasila-blue mt-1"></i>
+                                    <span>Mengutamakan kemakmuran masyarakat, bukan orang-seorang.</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <i class="fa-solid fa-check text-pancasila-blue mt-1"></i>
+                                    <span>Wujud nyata utamanya adalah <strong>Koperasi</strong> sebagai soko guru ekonomi.</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <i class="fa-solid fa-check text-pancasila-blue mt-1"></i>
+                                    <span>Cabang produksi penting yang menguasai hajat hidup orang banyak dikuasai oleh negara.</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <i class="fa-solid fa-check text-pancasila-blue mt-1"></i>
+                                    <span>Kolaborasi UMKM, BUMDes, dan ekonomi digital berbasis komunitas.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Studi Kasus Sederhana -->
+                    <div class="bg-red-50 border border-red-200 rounded-2xl p-5">
+                        <h4 class="font-bold text-pancasila-red mb-2 flex items-center">
+                            <i class="fa-solid fa-store mr-2"></i> Contoh Nyata di Lingkungan Sekolah & Desa
+                        </h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Pendirian <strong>Koperasi Siswa</strong> di sekolah dan <strong>Badan Usaha Milik Desa (BUMDes)</strong> di desa-desa merupakan contoh konkret ekonomi Pancasila. Keuntungan (Sisa Hasil Usaha / SHU) dibagi secara adil kepada anggota, sehingga kesejahteraan dirasakan bersama.
+                        </p>
+                    </div>
+
+                    <!-- Tombol Navigasi Bawah -->
+                    <div class="flex justify-between pt-4 border-t border-slate-100">
+                        <button onclick="switchTab('materi2')" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i>Modul 2
+                        </button>
+                        <button onclick="switchTab('kuis')" class="px-6 py-2.5 rounded-xl bg-pancasila-red text-white text-sm font-bold hover:bg-pancasila-redDark shadow-md">
+                            Mulai Kuis Interaktif <i class="fa-solid fa-trophy ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB: KUIS INTERAKTIF ================= -->
+        <section id="tab-kuis" class="tab-content space-y-6">
+            <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-pancasila-blue to-pancasila-red p-6 text-white text-center">
+                    <h2 class="text-2xl font-extrabold flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-clipboard-question"></i>
+                        <span>Kuis Interaktif PKn Kelas X</span>
+                    </h2>
+                    <p class="text-sm text-blue-100 mt-1">Pilih jawaban yang paling tepat untuk mengukur pemahaman Anda!</p>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <!-- Area Pertanyaan -->
+                    <div id="quiz-container" class="space-y-6">
+                        <div class="flex justify-between items-center text-sm font-semibold">
+                            <span class="px-3 py-1 rounded-full bg-pancasila-softBlue text-pancasila-blue" id="quiz-counter">Soal 1 / 5</span>
+                            <span class="text-slate-500">Skor Saat Ini: <strong id="quiz-live-score" class="text-pancasila-red">0</strong></span>
+                        </div>
+
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div id="quiz-progress" class="h-full bg-pancasila-blue transition-all duration-300" style="width: 20%;"></div>
+                        </div>
+
+                        <h3 id="quiz-question" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                            Memuat pertanyaan...
+                        </h3>
+
+                        <div id="quiz-options" class="space-y-3">
+                            <!-- Opsi jawaban di-render oleh JS -->
+                        </div>
+
+                        <!-- Umpan Balik Jawaban -->
+                        <div id="quiz-feedback" class="hidden p-4 rounded-xl text-sm font-medium"></div>
+
+                        <div class="flex justify-end pt-2">
+                            <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden px-6 py-2.5 rounded-xl bg-pancasila-blue hover:bg-blue-900 text-white font-bold text-sm shadow transition">
+                                Soal Selanjutnya <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Area Hasil Akhir -->
+                    <div id="quiz-result" class="hidden text-center py-6 space-y-5">
+                        <div class="w-20 h-20 mx-auto rounded-full bg-pancasila-softBlue text-pancasila-blue flex items-center justify-center text-4xl shadow-inner">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-slate-900">Kuis Selesai!</h3>
+                            <p class="text-slate-600 text-sm mt-1">Berikut adalah hasil evaluasi belajar Anda:</p>
+                        </div>
+                        <div class="inline-block px-8 py-4 rounded-2xl bg-slate-50 border-2 border-pancasila-blue/20">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 block">Nilai Akhir Anda</span>
+                            <span id="final-score" class="text-5xl font-extrabold text-pancasila-red">0</span>
+                            <span class="text-lg font-bold text-slate-400"> / 100</span>
+                        </div>
+                        <p id="final-message" class="text-sm sm:text-base font-semibold text-pancasila-blue max-w-md mx-auto"></p>
+                        <div class="flex justify-center gap-3 pt-2">
+                            <button onclick="restartQuiz()" class="px-6 py-2.5 rounded-xl bg-pancasila-red hover:bg-pancasila-redDark text-white font-bold text-sm shadow transition">
+                                <i class="fa-solid fa-rotate-right mr-1.5"></i>Ulangi Kuis
+                            </button>
+                            <button onclick="switchTab('beranda')" class="px-6 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+                                Kembali ke Beranda
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs sm:text-sm text-slate-500">
+            <div class="text-center sm:text-left">
+                <strong class="text-slate-800">Maanawiyah Wakano, S.Pd.</strong> • SMA Negeri 29 Maluku Tengah
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="w-3 h-3 rounded-full bg-pancasila-red"></span>
+                <span class="w-3 h-3 rounded-full bg-white border border-slate-300"></span>
+                <span class="w-3 h-3 rounded-full bg-pancasila-blue"></span>
+                <span class="ml-2 font-medium text-slate-600">Pendidikan Pancasila Kelas X / Fase E</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Logika JavaScript Interaktif -->
+    <script>
+        // State progres membaca materi
+        const visitedModules = new Set();
+
+        // Fungsi pindah tab
+        function switchTab(tabId) {
+            // Sembunyikan semua konten tab
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Tampilkan tab yang dipilih
+            const target = document.getElementById(`tab-${tabId}`);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Update styling tombol navigasi desktop
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    if (tabId === 'kuis') {
+                        btn.className = 'nav-btn px-4 py-2 ml-2 rounded-lg text-sm font-bold text-white bg-pancasila-redDark shadow-md ring-2 ring-red-300 transition-all';
+                    } else {
+                        btn.className = 'nav-btn px-3 py-2 rounded-lg text-sm font-semibold transition-all bg-pancasila-softBlue text-pancasila-blue';
+                    }
+                } else {
+                    if (btn.dataset.tab === 'kuis') {
+                        btn.className = 'nav-btn px-4 py-2 ml-2 rounded-lg text-sm font-bold text-white bg-pancasila-red hover:bg-pancasila-redDark shadow-sm transition-all';
+                    } else {
+                        btn.className = 'nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition-all';
+                    }
+                }
+            });
+
+            // Update progres belajar jika membuka modul 1, 2, atau 3
+            if (['materi1', 'materi2', 'materi3'].includes(tabId)) {
+                visitedModules.add(tabId);
+                updateProgressUI();
+            }
+
+            // Scroll ke atas dengan halus
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateProgressUI() {
+            const count = visitedModules.size;
+            const percent = Math.round((count / 3) * 100);
+            document.getElementById('progress-text').textContent = `Anda telah membuka ${count} dari 3 modul materi.`;
+            document.getElementById('progress-percent').textContent = `${percent}%`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            // Update badge pada kartu beranda
+            visitedModules.forEach(mod => {
+                const badge = document.getElementById(`badge-${mod}`);
+                if (badge) {
+                    badge.textContent = 'Sudah Dibaca ✓';
+                    badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
+                }
+            });
+        }
+
+        // Toggle menu mobile
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Simpan refleksi sederhana
+        function simpanRefleksi(textareaId, notifId) {
+            const text = document.getElementById(textareaId).value.trim();
+            const notif = document.getElementById(notifId);
+            if (text.length > 0) {
+                notif.classList.remove('hidden');
+                setTimeout(() => notif.classList.add('hidden'), 4000);
+            }
+        }
+
+        // ================= DATA KUIS INTERAKTIF =================
+        const quizData = [
+            {
+                question: "Semboyan Bhinneka Tunggal Ika pertama kali ditemukan dalam karya sastra abad ke-14 yang berjudul...",
+                options: [
+                    "Kitab Negarakertagama karya Mpu Prapanca",
+                    "Kitab Sutasoma karya Mpu Tantular",
+                    "Kitab Arjunawiwaha karya Mpu Kanwa",
+                    "Kitab Bharatayuddha karya Mpu Sedah"
+                ],
+                answer: 1,
+                explanation: "Benar! Semboyan Bhinneka Tunggal Ika berasal dari Kakawin/Kitab Sutasoma yang ditulis oleh Mpu Tantular pada masa Kerajaan Majapahit."
+            },
+            {
+                question: "Makna dari kalimat 'Bhinneka Tunggal Ika Tan Hana Dharma Mangrwa' adalah...",
+                options: [
+                    "Bersatu kita teguh bercerai kita runtuh",
+                    "Berbeda-beda tetapi tetap satu jua, tidak ada kebenaran yang mendua",
+                    "Satu nusa, satu bangsa, satu bahasa Indonesia",
+                    "Keadilan sosial bagi seluruh rakyat Indonesia"
+                ],
+                answer: 1,
+                explanation: "Tepat sekali! Kalimat tersebut menegaskan bahwa keberagaman tidak menghalangi persatuan karena tidak ada kebenaran yang mendua."
+            },
+            {
+                question: "Di Maluku, ikatan persaudaraan adat antarnegeri (bahkan lintas agama) yang menjaga harmoni disebut...",
+                options: [
+                    "Subak",
+                    "Ngaben",
+                    "Pela Gandong",
+                    "Sekaten"
+                ],
+                answer: 2,
+                explanation: "Benar! Pela Gandong adalah kearifan lokal Maluku yang mengikat persaudaraan sejati untuk saling menjaga dan membantu dalam harmoni."
+            },
+            {
+                question: "Landasan konstitusional bahwa perekonomian Indonesia disusun sebagai usaha bersama berdasar asas kekeluargaan terdapat dalam...",
+                options: [
+                    "Pasal 27 Ayat (1) UUD NRI 1945",
+                    "Pasal 29 Ayat (2) UUD NRI 1945",
+                    "Pasal 31 Ayat (1) UUD NRI 1945",
+                    "Pasal 33 Ayat (1) UUD NRI 1945"
+                ],
+                answer: 3,
+                explanation: "Hebat! Pasal 33 Ayat (1) UUD NRI 1945 merupakan dasar sistem ekonomi Pancasila yang berlandaskan gotong royong dan asas kekeluargaan."
+            },
+            {
+                question: "Berikut ini yang merupakan wujud nyata ekonomi gotong royong sesuai nilai Pancasila di lingkungan sekolah atau masyarakat adalah...",
+                options: [
+                    "Praktik monopoli perdagangan oleh satu kelompok",
+                    "Pendirian Koperasi Siswa dan BUMDes",
+                    "Persaingan tidak sehat untuk menjatuhkan usaha kecil",
+                    "Menimbun barang kebutuhan pokok demi keuntungan pribadi"
+                ],
+                answer: 1,
+                explanation: "Benar! Koperasi dan BUMDes mengedepankan kebersamaan, keadilan, dan pembagian manfaat (SHU) bagi seluruh anggota."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            answered = false;
+            const q = quizData[currentQuestion];
+            document.getElementById('quiz-counter').textContent = `Soal ${currentQuestion + 1} / ${quizData.length}`;
+            document.getElementById('quiz-progress').style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+            document.getElementById('quiz-question').textContent = q.question;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const optionsEl = document.getElementById('quiz-options');
+            optionsEl.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-pancasila-blue hover:bg-blue-50/50 transition-all text-sm sm:text-base font-medium text-slate-700 flex items-center space-x-3';
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                    <span>${opt}</span>
+                `;
+                btn.onclick = () => selectAnswer(idx, btn);
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIndex, selectedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const q = quizData[currentQuestion];
+            const buttons = document.getElementById('quiz-options').children;
+            const feedback = document.getElementById('quiz-feedback');
+
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].disabled = true;
+                buttons[i].classList.remove('hover:border-pancasila-blue', 'hover:bg-blue-50/50');
+                if (i === q.answer) {
+                    buttons[i].classList.remove('border-slate-200');
+                    buttons[i].classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                }
+            }
+
+            if (selectedIndex === q.answer) {
+                score += 20;
+                document.getElementById('quiz-live-score').textContent = score;
+                feedback.className = 'p-4 rounded-xl text-sm font-medium bg-emerald-50 border border-emerald-200 text-emerald-800';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i>${q.explanation}`;
+            } else {
+                selectedBtn.classList.remove('border-slate-200');
+                selectedBtn.classList.add('border-pancasila-red', 'bg-red-50', 'text-red-900');
+                feedback.className = 'p-4 rounded-xl text-sm font-medium bg-red-50 border border-red-200 text-red-800';
+                feedback.innerHTML = `<i class="fa-solid fa-circle-xmark text-pancasila-red mr-2"></i>Kurang tepat. Jawaban yang benar adalah <strong>${String.fromCharCode(65 + q.answer)}</strong>. ${q.explanation}`;
+            }
+
+            feedback.classList.remove('hidden');
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = currentQuestion === quizData.length - 1 ? 'Lihat Hasil Akhir' : 'Soal Selanjutnya →';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('final-score').textContent = score;
+
+            let msg = '';
+            if (score === 100) msg = 'Luar biasa! Pemahaman Anda tentang Bhinneka Tunggal Ika, harmoni, dan ekonomi gotong royong sangat baik!';
+            else if (score >= 60) msg = 'Bagus sekali! Terus tingkatkan pemahaman Anda dengan membaca ulang modul yang masih dirasa kurang.';
+            else msg = 'Jangan menyerah! Silakan pelajari kembali modul materi di atas lalu ulangi kuis ini.';
+            document.getElementById('final-message').textContent = msg;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quiz-live-score').textContent = '0';
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // Inisialisasi kuis saat halaman dimuat
+        window.onload = function() {
+            loadQuestion();
+        };
+    </script>
+</body>
+</html>
